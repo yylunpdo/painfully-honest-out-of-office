@@ -19,4 +19,4 @@ python3 main.py
 cat /output/entry.txt
 ```
 
-Pure Python standard library, no dependencies. The program is deterministic: running it twice writes the exact same single line. The output is validated to be 1–200 characters, a single non-blank line, UTF-8 text.
+Pure Python standard library, no dependencies. The program is deterministic: running it twice writes the exact same single line. The output is validated to be one line of 1–200 characters (`MAX_CHARS = 200` in `main.py`), a single non-blank line with no embedded newline, UTF-8 text.

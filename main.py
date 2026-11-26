@@ -10,6 +10,8 @@ on every run.
 
 import os
 
+MAX_CHARS = 200
+
 ENTRY = (
     "I'm away this week and will reply slowly - to be honest, I left "
     "because my inbox had become a second job, and I'll answer the "
@@ -19,8 +21,10 @@ ENTRY = (
 
 def main():
     line = ENTRY.strip()
-    if not 1 <= len(line) <= 200:
-        raise ValueError("entry is %d chars, must be 1-200" % len(line))
+    if "\n" in line or "\r" in line:
+        raise ValueError("entry must be a single line")
+    if not 1 <= len(line) <= MAX_CHARS:
+        raise ValueError("entry is %d chars, must be 1-%d" % (len(line), MAX_CHARS))
     if line != line.strip() or not line.strip():
         raise ValueError("entry must be a single non-blank line")
     os.makedirs("/output", exist_ok=True)
